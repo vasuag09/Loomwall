@@ -1,29 +1,40 @@
 # Loomwall
 
-Native, low-power live video wallpapers for macOS. 1080p and 4K, any number of displays, menu bar only.
+Your own video as a live macOS wallpaper, and on the **macOS 27 lock screen** and screen saver. Free, open source (MIT), native Swift, with every trick documented.
 
-Swift + AppKit + AVFoundation. No Electron, no web views, no telemetry. MIT.
+<p align="center"><img src="docs/demo.webp" width="720" alt="Loomwall playing an aurora video wallpaper"></p>
+<p align="center"><sub>Loomwall's wallpaper window, captured directly. Your desktop icons and widgets sit on top of it in real use. The clip is the sample from the release.</sub></p>
+
+## Install
+
+1. Download `Loomwall-0.1.0.zip` from [Releases](https://github.com/vasuag09/Loomwall/releases) (Apple silicon) and unzip it.
+2. Move `Loomwall.app` to Applications.
+3. The app isn't notarized yet, so the first launch needs **right-click → Open → Open**, or:
+   ```bash
+   xattr -d com.apple.quarantine /Applications/Loomwall.app
+   ```
+4. Click the icon in the menu bar → **Choose Video…**. Optional: **Use on Lock Screen & Screen Saver**, then pick the video under "Loomwall" in System Settings → Wallpaper.
+
+Desktop wallpapers need macOS 14+. The lock screen needs macOS 27 and is verified on 27.2 only. Want something to try first? The release includes `loomwall-demo-aurora.mp4`, a 24-second seamless loop generated for this project.
 
 ## Features
 
 - Any MP4 / MOV / M4V as a seamless, gapless loop (`AVPlayerLooper`)
 - 1080p, 1440p, 4K (and 8K if your Mac can decode it), hardware-decoded HEVC and H.264
-- **One decoder for all displays**: a single player feeds every screen, so a second monitor costs almost no extra CPU/GPU
+- **One decoder for all displays**: a single player feeds every screen, so the video is decoded once however many monitors you have (multi-monitor power not yet measured)
 - Auto-pause when on battery, in Low Power Mode, when every display is covered by windows or full-screen apps, when the display sleeps, or when the screen locks
 - Never blocks display sleep
 - Fill / Fit scaling, mute toggle
-- Sets the video's first frame as the system desktop picture so Mission Control and Space switches don't flash your old wallpaper
+- Sets the video's first frame as the system desktop picture so Mission Control and Space switches don't flash your old wallpaper (skipped while a lock-screen video is installed, so it can't replace it)
 - Warns about files that may not play (`hev1`-tagged HEVC) or are far bigger than needed (4K H.264, ProRes, >30 fps)
 - **Built-in optimizer**: re-encodes any video to HEVC at exactly your display's native resolution, 30 fps max, no audio, on Apple's hardware encoder. No ffmpeg. (A 48 s 4K H.264 clip: 64 MB → 37 MB in 12 s, visually identical, SSIM 0.98.)
 - **Your video on the lock screen and as the screen saver** (macOS 27): encodes to Apple's Aerial format and registers it as a native Aerial. See below.
 - Launch at login
 - A command-line interface for scripting and testing
 
-## Requirements
+## Build from source
 
-macOS 14 Sonoma or later. Xcode 15+ or the Swift Command Line Tools (`xcode-select --install`).
-
-## Build and run
+Needs Xcode 15+ or the Swift Command Line Tools (`xcode-select --install`).
 
 ```bash
 git clone https://github.com/vasuag09/Loomwall.git
@@ -86,6 +97,8 @@ How it works (all undocumented, so any macOS update can break it):
    ```
    No `sudo`, no feature flags, no restart: restarting `WallpaperAgent` and the Aerials extension is enough.
 4. **Undo.** Removing the last video deletes the custom catalog and both settings, so macOS goes back to Apple's catalog.
+
+Stress test so far: 10 rapid lock/unlock cycles with the Aerials extension under watch, and no crash, restart or memory growth (one process, 7–17 MB). A longer soak is running with `scripts/soak-monitor.sh`. On each lock the extension logs `Could not obtain ML enhancement result`: macOS tried an optional enhancement on the video and played it without one.
 
 Trade-off: while a Loomwall Aerial is installed, macOS uses the local catalog and won't pull Apple's catalog updates. Run `Loomwall --refresh-aerials` (or relaunch the app) to rebuild from Apple's file. Not tested on macOS 26.
 
