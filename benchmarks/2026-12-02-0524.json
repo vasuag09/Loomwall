@@ -1,0 +1,85 @@
+{
+  "method": "powermetrics",
+  "unit": "mW",
+  "seconds": 30,
+  "runs": [
+    {
+      "label": "Loomwall \u00b7 3840x2160 H264 24fps",
+      "during": {
+        "median": 609.0,
+        "p10": 236.0,
+        "p90": 1020.0,
+        "n": 30
+      },
+      "baselines": [
+        {
+          "median": 441.5,
+          "p10": 83.0,
+          "p90": 1876.0,
+          "n": 30
+        },
+        {
+          "median": 112.5,
+          "p10": 31.0,
+          "p90": 394.0,
+          "n": 30
+        }
+      ],
+      "cost": 332.0,
+      "noise": 329.0,
+      "verdict": "within noise"
+    },
+    {
+      "label": "Loomwall \u00b7 3024x1702 HEVC 24fps",
+      "during": {
+        "median": 652.5,
+        "p10": 571.0,
+        "p90": 958.0,
+        "n": 30
+      },
+      "baselines": [
+        {
+          "median": 112.5,
+          "p10": 31.0,
+          "p90": 394.0,
+          "n": 30
+        },
+        {
+          "median": 62.5,
+          "p10": 29.0,
+          "p90": 199.0,
+          "n": 30
+        }
+      ],
+      "cost": 565.0,
+      "noise": 50.0,
+      "verdict": "real"
+    },
+    {
+      "label": "Loomwall \u00b7 1920x1080 HEVC 24fps",
+      "during": {
+        "median": 662.0,
+        "p10": 590.0,
+        "p90": 847.0,
+        "n": 30
+      },
+      "baselines": [
+        {
+          "median": 62.5,
+          "p10": 29.0,
+          "p90": 199.0,
+          "n": 30
+        },
+        {
+          "median": 78.5,
+          "p10": 34.0,
+          "p90": 220.0,
+          "n": 30
+        }
+      ],
+      "cost": 591.5,
+      "noise": 16.0,
+      "verdict": "real"
+    }
+  ]
+}

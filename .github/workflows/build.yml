@@ -1,0 +1,22 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: ./scripts/test.sh
+      - name: Build app bundle
+        run: ./scripts/bundle.sh
+      - name: Zip
+        run: cd build && ditto -c -k --keepParent Loomwall.app Loomwall.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Loomwall
+          path: build/Loomwall.zip
