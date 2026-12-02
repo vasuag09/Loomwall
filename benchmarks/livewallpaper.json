@@ -1,0 +1,33 @@
+{
+  "method": "powermetrics",
+  "unit": "mW",
+  "seconds": 30,
+  "runs": [
+    {
+      "label": "LiveWallpaper",
+      "during": {
+        "median": 393.0,
+        "p10": 333.0,
+        "p90": 544.0,
+        "n": 30
+      },
+      "baselines": [
+        {
+          "median": 75.0,
+          "p10": 32.0,
+          "p90": 430.0,
+          "n": 30
+        },
+        {
+          "median": 61.5,
+          "p10": 30.0,
+          "p90": 190.0,
+          "n": 30
+        }
+      ],
+      "cost": 324.8,
+      "noise": 13.5,
+      "verdict": "real"
+    }
+  ]
+}

@@ -106,6 +106,17 @@ What this shows:
 - **A live wallpaper costs about 0.6 W** on this machine while it plays. That's the honest number, and why the auto-pause features (covered, battery, lock, sleep) matter most.
 - **Re-encoding did not measurably change CPU+GPU power.** All three files cost about 0.6 W running. On Apple silicon, decoding runs on the media engine, which `powermetrics` doesn't report. What's left is mostly compositing the frames to the display, which depends on the display, not the file. The optimizer's measured benefit is **file size (−43% to −77%)**, not power. A media-engine or whole-battery measurement is still needed before claiming more.
 
+### Versus LiveWallpaper (thusvill/LiveWallpaperMacOS)
+
+Same machine and method, measured back to back:
+
+| App | Video | Cost while playing |
+|---|---|---|
+| LiveWallpaper | 3840×2160 H.264 24 fps (original) | **+325 ± 14 mW** |
+| Loomwall | 3024×1702 HEVC 24 fps (optimized) | **+545 ± 14 mW** |
+
+LiveWallpaper rendered a steady 24 fps for the whole run (144 frames displayed every 6 s, none dropped, per its CoreMedia log), and it did so on the *heavier* file. **Loomwall currently uses about 220 mW more to show a video. Finding out why is the top open issue.** Leading suspects: `AVPlayerLooper` keeping a second decoder session warm (two `VTDecoderXPCService` processes appear while Loomwall plays), and differences in how the frames are composited.
+
 Reproduce:
 
 ```bash
@@ -162,7 +173,9 @@ Rules of thumb: HEVC over H.264, 24–30 fps, no audio track, match the resoluti
 - [x] Aerial-format encoder (HEVC Main 10 + temporal layers)
 - [x] Lock screen / screen saver on macOS 27 (`aerials/custom/` catalog + override settings)
 - [x] Published power benchmark (own videos)
-- [ ] Benchmark vs. other apps, and a media-engine / battery-drain measurement
+- [x] Benchmark vs. LiveWallpaper (Loomwall currently loses by ~220 mW)
+- [ ] Close the power gap with LiveWallpaper
+- [ ] Media-engine / battery-drain measurement
 - [ ] Homebrew cask, signed + notarized releases
 
 ## License

@@ -1,0 +1,33 @@
+{
+  "method": "powermetrics",
+  "unit": "mW",
+  "seconds": 30,
+  "runs": [
+    {
+      "label": "Loomwall \u00b7 3024x1702 HEVC 24fps",
+      "during": {
+        "median": 617.5,
+        "p10": 554.0,
+        "p90": 814.0,
+        "n": 30
+      },
+      "baselines": [
+        {
+          "median": 65.5,
+          "p10": 34.0,
+          "p90": 220.0,
+          "n": 30
+        },
+        {
+          "median": 79.0,
+          "p10": 34.0,
+          "p90": 256.0,
+          "n": 30
+        }
+      ],
+      "cost": 545.2,
+      "noise": 13.5,
+      "verdict": "real"
+    }
+  ]
+}
